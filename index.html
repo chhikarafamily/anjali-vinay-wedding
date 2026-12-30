@@ -488,6 +488,23 @@ section:before{content:"";position:absolute;z-index:0;inset:0;pointer-events:non
 .paper-flap{transition:transform 1.35s cubic-bezier(.18,.72,.22,1),opacity .75s .25s,filter 1s}
 
 
+
+/* Golden anar fountain: added after the existing seal rotation; seal motion is intentionally unchanged. */
+.seal-anar-spark{
+ position:fixed;left:0;top:0;z-index:99999;pointer-events:none;width:4px;height:24px;
+ border-radius:999px;opacity:0;transform-origin:50% 100%;
+ background:linear-gradient(to top,#9b5b13 0%,#e6a52d 24%,#fff4b0 68%,#fffdf0 100%);
+ box-shadow:0 0 5px #ffd45e,0 0 12px #f4b832,0 0 22px #e9a52a;
+ animation:sealAnarFly var(--dur,1.9s) cubic-bezier(.12,.62,.22,1) forwards;
+}
+.seal-anar-spark.glint{width:7px;height:7px;border-radius:50%;background:#fff4b2;box-shadow:0 0 7px 3px #ffd45e,0 0 18px 7px #e6a52d;}
+@keyframes sealAnarFly{
+ 0%{opacity:0;transform:translate3d(0,0,0) rotate(var(--angle)) scale(.25)}
+ 9%{opacity:1}
+ 52%{opacity:1;transform:translate3d(var(--dx),var(--dy),0) rotate(calc(var(--angle) + 150deg)) scale(1)}
+ 100%{opacity:0;transform:translate3d(calc(var(--dx)*1.22),calc(var(--dy)*1.18),0) rotate(calc(var(--angle) + 260deg)) scale(.08)}
+}
+
 /* Cinematic wax-seal opening — staged so the invitation reveal is visible */
 .cover{perspective:1400px;isolation:isolate}
 .paper-cover{transition:filter 1.5s ease,transform 1.5s ease}
@@ -798,11 +815,42 @@ section:before{content:"";position:absolute;z-index:0;inset:0;pointer-events:non
 <script>
 const cover=document.getElementById('cover'),seal=document.getElementById('openSeal');
 let opened=false;
+
+function goldenAnarBurst(){
+ const sealEl=document.getElementById('openSeal');
+ if(!sealEl)return;
+ const r=sealEl.getBoundingClientRect();
+ const cx=r.left+r.width/2, cy=r.top+r.height/2;
+ // Three staggered fountains create a fuller, clearly visible Diwali anar effect.
+ [0,210,430].forEach((delay,burst)=>{
+  setTimeout(()=>{
+   const count=burst===1?46:38;
+   for(let i=0;i<count;i++){
+    const a=(-Math.PI/2)+(Math.random()-.5)*(burst===1?2.65:2.25);
+    const distance=105+Math.random()*185+(burst===1?35:0);
+    const dx=Math.cos(a)*distance;
+    const dy=Math.sin(a)*distance-(45+Math.random()*90);
+    const spark=document.createElement('i');
+    spark.className='seal-anar-spark'+(i%7===0?' glint':'');
+    spark.style.left=cx+'px';spark.style.top=cy+'px';
+    spark.style.setProperty('--dx',dx.toFixed(1)+'px');
+    spark.style.setProperty('--dy',dy.toFixed(1)+'px');
+    spark.style.setProperty('--angle',(Math.atan2(dy,dx)*180/Math.PI)+'deg');
+    spark.style.setProperty('--dur',(1.55+Math.random()*.85)+'s');
+    document.body.appendChild(spark);
+    spark.addEventListener('animationend',()=>spark.remove(),{once:true});
+   }
+  },delay);
+ });
+}
+
 function openInvite(e){
  if(e)e.preventDefault();
  if(opened)return;
  opened=true;
  cover.classList.add('open');
+ // Keep the existing seal rotation untouched; launch the golden fountain as it finishes.
+ setTimeout(goldenAnarBurst,820);
  // Let the seal and envelope animation play before revealing the page beneath.
  setTimeout(()=>{
   cover.classList.add('hidden');
