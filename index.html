@@ -130,6 +130,25 @@ p{line-height:1.65}
 
 .scratch-date{overflow:hidden}
 
+
+/* Elegant reveal: a soft zoom-in, then settle back to the original size. */
+@keyframes scratchRevealPop {
+  0%   { transform: scale(1); box-shadow: 0 3px 9px #9d6b2b18; }
+  42%  { transform: scale(1.075); box-shadow: 0 15px 30px #8d5b342b; }
+  72%  { transform: scale(1.025); box-shadow: 0 7px 16px #8d5b341c; }
+  100% { transform: scale(1); box-shadow: 0 3px 9px #9d6b2b18; }
+}
+.scratch-date.scratched,
+.save-scratch-strip.scratched {
+  animation: scratchRevealPop 850ms cubic-bezier(.2,.75,.25,1) both;
+  transform-origin: center center;
+  z-index: 2;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scratch-date.scratched,
+  .save-scratch-strip.scratched { animation: none; }
+}
+
 /* Dress-code panel reveals on scroll; the illustrated outfits gently sway in view */
 .dress{min-height:680px;scroll-margin-top:20px}
 .dress .outfit{overflow:visible}
@@ -195,8 +214,9 @@ p{line-height:1.65}
  box-sizing:border-box;background:
  linear-gradient(135deg,#fff9ee33 0 2%,transparent 2% 8%,#fff9ee25 8% 9%,transparent 9%),
  linear-gradient(110deg,#f5eee5 0%,#e8ddd1 22%,#f8f0e8 48%,#e5d8cd 76%,#f6ede4 100%);
- color:#907c70;font:500 8px 'Montserrat',sans-serif;letter-spacing:2.4px;
+ color:#765b50;font:600 12px 'Montserrat',sans-serif;letter-spacing:2.6px;
  border:1px solid #d7c5b6;box-shadow:inset 0 0 0 7px #f4ece4,inset 0 0 0 8px #d8c7b8;
+ text-align:center;visibility:visible;opacity:1;
  transform:translateX(0);transform-origin:left center;
  transition:transform .9s cubic-bezier(.72,0,.18,1),opacity .9s;
 }
@@ -650,8 +670,8 @@ section:before{content:"";position:absolute;z-index:0;inset:0;pointer-events:non
    <small>WEDNESDAY</small><strong>10 FEB 2027</strong><em>Join us for the celebrations</em>
    <div class="ribbon-edge" aria-hidden="true"></div>
   </div>
-  <div class="save-scratch-strip" id="saveScratchStrip" role="button" tabindex="0" aria-label="Scratch to reveal the wedding date">
-   <span class="save-scratch-foil"><i>✦</i> SCRATCH TO REVEAL <i>✦</i></span>
+  <div class="save-scratch-strip" id="saveScratchStrip" role="button" tabindex="0" aria-label="Scratch to open the wedding date">
+   <span class="save-scratch-foil"><i>✦</i><span class="save-scratch-label">SCRATCH HERE TO OPEN</span><i>✦</i></span>
   </div>
  </div>
  <div class="count-label reveal">Counting down to our forever</div>
@@ -741,21 +761,21 @@ section:before{content:"";position:absolute;z-index:0;inset:0;pointer-events:non
   <svg class="event-art" viewBox="0 0 150 150"><path d="M22 125 Q75 105 128 125" fill="none" stroke="#c99a37" stroke-width="2"/><path d="M38 45 Q75 15 112 45 L108 112 L42 112Z" fill="#e9c8a0" stroke="#b77c43" stroke-width="2"/><path d="M42 45 Q75 72 108 45" fill="none" stroke="#b77c43" stroke-width="3"/><g fill="#e7a33e"><circle cx="45" cy="42" r="7"/><circle cx="60" cy="34" r="7"/><circle cx="75" cy="30" r="7"/><circle cx="90" cy="34" r="7"/><circle cx="105" cy="42" r="7"/></g><path d="M50 72 Q75 93 100 72" fill="none" stroke="#bc8c46" stroke-width="3"/><g fill="#7e9a54"><ellipse cx="30" cy="115" rx="18" ry="6"/><ellipse cx="120" cy="115" rx="18" ry="6"/></g></svg>
   <div class="event-copy"><div class="tag">A little sunshine</div><h3>Haldi Ceremony</h3><div class="scratch-date" role="button" tabindex="0" aria-label="Scratch or tap to reveal 06 FEBRUARY 2027 · 11:00 AM">
     <span class="scratch-under">06 FEBRUARY 2027 · 11:00 AM</span>
-    <span class="scratch-foil"><i>✦</i> SCRATCH TO REVEAL <i>✦</i></span>
+    <span class="scratch-foil"><i>✦</i> SCRATCH TO OPEN <i>✦</i></span>
    </div><p>Chhikara Residence<br>Sonipat, Haryana</p><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/dir//28.997194,77.004486/@28.99968,77.0080768,14z?entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D">VIEW LOCATION ↗</a><a class="calendar-link" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Haldi+Ceremony+%E2%80%94+Anjali+%26+Vinay&dates=20270206T110000%2F20270206T140000&ctz=Asia%2FKolkata&details=Haldi+Ceremony+of+Anjali+%26+Vinay.+Venue+map%3A+https%3A%2F%2Fwww.google.com%2Fmaps%3Fq%3D28.997194%252C77.004486&location=28.997194%2C77.004486">SAVE THE DATE</a></div>
  </div>
  <div class="event-row reveal haldi-only">
   <svg class="event-art" viewBox="0 0 150 150"><path d="M18 126 Q75 112 132 126" fill="none" stroke="#c99a37" stroke-width="2"/><g fill="#9b77a7"><path d="M75 42 Q40 22 43 70 Q48 96 75 101 Q102 96 107 70 Q110 22 75 42Z"/><path d="M75 42 Q55 12 68 8 Q82 12 75 42Z"/></g><path d="M75 40 L75 112" stroke="#6f955c" stroke-width="3"/><path d="M52 110 Q75 90 98 110 L90 126 L60 126Z" fill="#d7a45c"/><g fill="#d7a45c"><circle cx="30" cy="45" r="5"/><circle cx="120" cy="45" r="5"/><circle cx="22" cy="70" r="4"/><circle cx="128" cy="70" r="4"/></g></svg>
   <div class="event-copy"><div class="tag">An evening of music</div><h3>Ladies Sangeet</h3><div class="scratch-date" role="button" tabindex="0" aria-label="Scratch or tap to reveal 09 FEBRUARY 2027 · 7:00 PM">
     <span class="scratch-under">09 FEBRUARY 2027 · 7:00 PM</span>
-    <span class="scratch-foil"><i>✦</i> SCRATCH TO REVEAL <i>✦</i></span>
+    <span class="scratch-foil"><i>✦</i> SCRATCH TO OPEN <i>✦</i></span>
    </div><p>Chhikara Residence<br>Sonipat, Haryana</p><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/dir//28.997194,77.004486/@28.99968,77.0080768,14z?entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D">VIEW LOCATION ↗</a><a class="calendar-link" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Ladies+Sangeet+%E2%80%94+Anjali+%26+Vinay&dates=20270209T190000%2F20270209T230000&ctz=Asia%2FKolkata&details=Ladies+Sangeet+of+Anjali+%26+Vinay.+Venue+map%3A+https%3A%2F%2Fwww.google.com%2Fmaps%3Fq%3D28.997194%252C77.004486&location=28.997194%2C77.004486">SAVE THE DATE</a></div>
  </div>
  <div class="event-row reveal">
   <svg class="event-art" viewBox="0 0 150 150"><path d="M20 124 Q75 105 130 124" fill="none" stroke="#c99a37" stroke-width="2"/><path d="M30 60 Q75 10 120 60" fill="none" stroke="#b67b45" stroke-width="5"/><path d="M38 60 L38 110 M112 60 L112 110" stroke="#b67b45" stroke-width="4"/><path d="M38 60 Q75 100 112 60" fill="none" stroke="#dba84f" stroke-width="4"/><g fill="#bd4e4e"><circle cx="48" cy="54" r="6"/><circle cx="62" cy="42" r="6"/><circle cx="75" cy="36" r="7"/><circle cx="88" cy="42" r="6"/><circle cx="102" cy="54" r="6"/></g><path d="M58 110 Q75 82 92 110" fill="#e8d0b3" stroke="#b67b45" stroke-width="2"/></svg>
   <div class="event-copy"><div class="tag">The day we say forever</div><h3>Wedding & Dinner</h3><div class="scratch-date" role="button" tabindex="0" aria-label="Scratch or tap to reveal 10 FEBRUARY 2027 · 7:00 PM ONWARDS">
     <span class="scratch-under">10 FEBRUARY 2027 · 7:00 PM ONWARDS</span>
-    <span class="scratch-foil"><i>✦</i> SCRATCH TO REVEAL <i>✦</i></span>
+    <span class="scratch-foil"><i>✦</i> SCRATCH TO OPEN <i>✦</i></span>
    </div><p>Divyanshi Farms<br>Sonipat, Haryana</p><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/dir//DIVYANSHI+FARMS,+Mehlana+Rd,+near+sector+23,+Vpo,+Mehlana,+Haryana+131001/@28.9824157,76.9472006,17z/data=!4m16!1m7!3m6!1s0x390dbb3e0a49df2f:0xd04d94a3050a8ae8!2sDIVYANSHI+FARMS!8m2!3d28.982411!4d76.9497755!16s%2Fg%2F11rcwk3wpj!4m7!1m0!1m5!1m1!1s0x390dbb3e0a49df2f:0xd04d94a3050a8ae8!2m2!1d76.9497755!2d28.982411?entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D">VIEW LOCATION ↗</a><a class="calendar-link" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding+%26+Dinner+%E2%80%94+Anjali+%26+Vinay&dates=20270210T190000%2F20270210T230000&ctz=Asia%2FKolkata&details=Wedding+%26+Dinner+celebration+of+Anjali+%26+Vinay.+Venue+map%3A+https%3A%2F%2Fwww.google.com%2Fmaps%3Fq%3D28.982411%252C76.9497755&location=28.982411%2C76.9497755">SAVE THE DATE</a></div>
  </div>
 </section>
@@ -793,7 +813,6 @@ section:before{content:"";position:absolute;z-index:0;inset:0;pointer-events:non
  <div class="dress-note reveal close-guests-only">HALDI · YELLOW</div>
  <div class="dress-note reveal close-guests-only" style="margin-top:10px">MEHNDI · GREEN</div>
  <div class="dress-note reveal" style="margin-top:10px">WEDDING · WESTERN WEAR</div>
- <div class="dress-scroll-hint">SCROLL TO EXPLORE EACH LOOK ↓</div>
 </section>
 
 
@@ -1059,3 +1078,29 @@ document.querySelectorAll('.look-card').forEach(card=>{
 
 </script>
 </body></html>
+
+/* Keep the main Save the Date scratch instruction clearly visible above the foil. */
+#saveScratchStrip .save-scratch-foil {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:12px !important;
+  color:#765b50 !important;
+  opacity:1 !important;
+  visibility:visible !important;
+  z-index:6;
+}
+#saveScratchStrip .save-scratch-label {
+  display:inline-block !important;
+  color:#765b50 !important;
+  font-family:'Montserrat',sans-serif !important;
+  font-size:12px !important;
+  font-weight:600 !important;
+  letter-spacing:2.6px !important;
+  line-height:1.4 !important;
+  opacity:1 !important;
+  visibility:visible !important;
+}
+@media(max-width:480px) {
+  #saveScratchStrip .save-scratch-label { font-size:10px !important; letter-spacing:1.8px !important; }
+}
