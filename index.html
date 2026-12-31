@@ -1104,3 +1104,30 @@ document.querySelectorAll('.look-card').forEach(card=>{
 @media(max-width:480px) {
   #saveScratchStrip .save-scratch-label { font-size:10px !important; letter-spacing:1.8px !important; }
 }
+
+
+/* Guaranteed visible instruction over the Save the Date scratch foil */
+#saveScratchStrip { position:absolute !important; isolation:isolate !important; }
+#saveScratchStrip .save-scratch-foil { position:absolute !important; z-index:1 !important; }
+#saveScratchStrip::after {
+  content:"✦  SCRATCH HERE TO OPEN  ✦" !important;
+  position:absolute !important;
+  z-index:20 !important;
+  inset:0 !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  padding:12px !important;
+  color:#65483f !important;
+  font-family:Montserrat, sans-serif !important;
+  font-size:clamp(11px, 1.5vw, 15px) !important;
+  font-weight:700 !important;
+  letter-spacing:2.2px !important;
+  text-align:center !important;
+  text-shadow:0 1px 0 #fff8ef, 0 0 5px #fff8ef !important;
+  pointer-events:none !important;
+}
+#saveScratchStrip.scratched::after { opacity:0 !important; transition:opacity .25s ease !important; }
+@media(max-width:480px) {
+  #saveScratchStrip::after { font-size:10px !important; letter-spacing:1.4px !important; }
+}
